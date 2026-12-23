@@ -16,7 +16,6 @@ function setNav(open) {
   document.body.style.overflow = open ? 'hidden' : '';
   if (!open) closeMenus();
 }
-
 menus.forEach(item => item.querySelector('button').addEventListener('click', () => {
   const open = !item.classList.contains('open');
   closeMenus(item);
@@ -32,7 +31,6 @@ document.addEventListener('keydown', e => {
 });
 matchMedia('(min-width: 992px)').addEventListener('change', () => setNav(false));
 
-// If an image cannot load, show its description as text instead
 function useFallback(img) {
   const box = document.createElement('span');
   box.className = 'fallback';
@@ -45,49 +43,34 @@ document.querySelectorAll('img').forEach(img => {
 });
 
 const enquiryForm = document.getElementById("enquiryForm");
-
+const API_BASE_URL = (window.API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 if (enquiryForm) {
-    enquiryForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        const status = document.getElementById("formStatus");
-        const submitButton = enquiryForm.querySelector('button[type="submit"]');
-
-        const formData = {
-            name: document.getElementById("name").value.trim(),
-            email: document.getElementById("email").value.trim(),
-            phone: document.getElementById("phone").value.trim(),
-            message: document.getElementById("message").value.trim()
-        };
-
-        submitButton.disabled = true;
-        status.textContent = "Submitting...";
-
-        try {
-            const response = await fetch(
-                "http://127.0.0.1:8000/api/enquiry/submit/",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(formData)
-                }
-            );
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.message || "Submission failed.");
-            }
-
-            status.textContent = "Thank you! Your enquiry was submitted.";
-            enquiryForm.reset();
-
-        } catch (error) {
-            status.textContent = "Error: " + error.message;
-        } finally {
-            submitButton.disabled = false;
-        }
-    });
+  enquiryForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const status = document.getElementById("formStatus");
+    const submitButton = enquiryForm.querySelector('button[type="submit"]');
+    const formData = {
+      name: document.getElementById("name").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      phone: document.getElementById("phone").value.trim(),
+      message: document.getElementById("message").value.trim()
+    };
+    submitButton.disabled = true;
+    status.textContent = "Submitting...";
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/enquiry/submit/`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(formData)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Submission failed.");
+      status.textContent = "Thank you! Your enquiry was submitted.";
+      enquiryForm.reset();
+    } catch (error) {
+      status.textContent = "Error: " + error.message;
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 }
