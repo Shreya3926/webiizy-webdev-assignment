@@ -43,7 +43,7 @@ document.querySelectorAll('img').forEach(img => {
 });
 
 const enquiryForm = document.getElementById("enquiryForm");
-const API_BASE_URL = (window.API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const API_BASE_URL = (window.API_BASE_URL || "https://webiizy-django.onrender.com").replace(/\/$/, "");
 if (enquiryForm) {
   enquiryForm.addEventListener("submit", async function (event) {
     event.preventDefault();
