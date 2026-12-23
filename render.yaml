@@ -1,0 +1,23 @@
+databases:
+  - name: webiizy-db
+    plan: free
+    databaseName: webiizy
+    user: webiizy
+
+services:
+  - type: web
+    name: webiizy-django
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: webiizy-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
