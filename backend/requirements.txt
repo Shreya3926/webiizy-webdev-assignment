@@ -3,3 +3,7 @@ Django==5.2.20
 django-cors-headers==4.9.0
 sqlparse==0.6.1
 tzdata==2026.6
+dj-database-url>=2.2,<3
+gunicorn>=23,<24
+psycopg[binary]>=3.2,<4
+whitenoise>=6.8,<7
